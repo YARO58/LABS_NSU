@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список студентов</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        .student-item {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #e74c3c;
+        }
+        .student-item a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .student-item a:hover {
+            color: #e74c3c;
+        }
+        .actions {
+            margin-top: 10px;
+        }
+        .actions a {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-right: 8px;
+            background-color: #95a5a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .actions a:hover {
+            background-color: #7f8c8d;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn-primary:hover {
+            background-color: #229954;
+        }
+        .nav-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7f8c8d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #e74c3c;
+        }
+        .empty-message {
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Список студентов</h1>
+        {% if students %}
+            {% for s in students %}
+                <div class="student-item">
+                    <a href="{% url 'student_detail' s.pk %}">{{ s.full_name }}</a>
+                    <div class="actions">
+                        <a href="{% url 'student_edit' s.pk %}">Изменить</a>
+                        <a href="{% url 'student_delete' s.pk %}">Удалить</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-message">В системе пока нет студентов</p>
+        {% endif %}
+        <a href="{% url 'student_add' %}" class="btn-primary">Добавить нового студента</a>
+        <br>
+        <a href="{% url 'university_list' %}" class="nav-link">← Перейти к списку университетов</a>
+    </div>
+</body>
+</html>

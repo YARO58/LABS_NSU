@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Студенты</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .navbar {
+            background: #111827;
+            color: #f9fafb;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #e5e7eb;
+            margin-left: 12px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            color: #ffffff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1),
+                        0 4px 6px -4px rgba(0,0,0,0.1);
+        }
+        .btn-link {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .btn-link:hover {
+            background: #1d4ed8;
+        }
+        ul.students {
+            padding-left: 0;
+            margin: 0;
+        }
+        ul.students li {
+            list-style: none;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        ul.students li:last-child {
+            border-bottom: none;
+        }
+        ul.students a {
+            text-decoration: none;
+            color: #111827;
+        }
+        ul.students a:hover {
+            color: #2563eb;
+        }
+        .back-link {
+            margin-top: 16px;
+            display: inline-block;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>Студенты</strong></div>
+        <div>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('university_list') }}">Университеты</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Список студентов</h1>
+        <a class="btn-link" href="{{ url_for('student_add') }}">Добавить студента</a>
+        <ul class="students">
+            {% for s in students %}
+                <li>
+                    <a href="{{ url_for('student_detail', student_id=s.id) }}">
+                        {{ s.full_name }} ({{ s.university.short_name }})
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        <a class="back-link" href="{{ url_for('index') }}">← Назад на главную</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Университеты</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+        .navbar {
+            background: #111827;
+            color: #f9fafb;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: #e5e7eb;
+            margin-left: 12px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            color: #ffffff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1),
+                        0 4px 6px -4px rgba(0,0,0,0.1);
+        }
+        .btn-link {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .btn-link:hover {
+            background: #1d4ed8;
+        }
+        ul.unis {
+            padding-left: 0;
+            margin: 0;
+        }
+        ul.unis li {
+            list-style: none;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        ul.unis li:last-child {
+            border-bottom: none;
+        }
+        ul.unis a {
+            text-decoration: none;
+            color: #111827;
+        }
+        ul.unis a:hover {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>Университеты</strong></div>
+        <div>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('student_list') }}">Студенты</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Список университетов</h1>
+        <a class="btn-link" href="{{ url_for('add') }}">Добавить университет</a>
+        <ul class="unis">
+            {% for uni in universities %}
+                <li>
+                    <a href="{{ url_for('detail', uni_id=uni.id) }}">
+                        {{ uni.full_name }} ({{ uni.short_name }})
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

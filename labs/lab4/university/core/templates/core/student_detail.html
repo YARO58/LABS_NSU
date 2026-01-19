@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о студенте</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        .info-item {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        .info-value {
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        .actions {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        .actions a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-right: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-edit {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #c0392b;
+        }
+        .btn-delete {
+            background-color: #c0392b;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #a93226;
+        }
+        .btn-back {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-back:hover {
+            background-color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ student.full_name }}</h1>
+        <div class="info-item">
+            <div class="info-label">Дата рождения:</div>
+            <div class="info-value">{{ student.birth_date }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Университет:</div>
+            <div class="info-value">{{ student.university.full_name }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Год поступления:</div>
+            <div class="info-value">{{ student.enrollment_year }}</div>
+        </div>
+        <div class="actions">
+            <a href="{% url 'student_edit' student.pk %}" class="btn-edit">Изменить</a>
+            <a href="{% url 'student_delete' student.pk %}" class="btn-delete">Удалить</a>
+            <a href="{% url 'student_list' %}" class="btn-back">Вернуться к списку</a>
+        </div>
+    </div>
+</body>
+</html>
